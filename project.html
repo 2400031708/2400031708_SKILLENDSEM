@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Upload & Preview</title>
+    <style>
+        body { font-family: Arial; margin: 30px; }
+        img { width: 200px; height: 200px; object-fit: cover; margin-top: 20px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <h2>Upload & Preview Image</h2>
+    <input type="file" id="fileInput" accept="image/*"><br>
+
+    <img id="preview" src="" alt="Image Preview">
+
+    <script>
+        const fileInput = document.getElementById("fileInput");
+        const preview = document.getElementById("preview");
+
+        // Load from localStorage if exists
+        const savedImage = localStorage.getItem("uploadedImage");
+        if (savedImage) preview.src = savedImage;
+
+        fileInput.addEventListener("change", function(){
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    // Save to Local Storage
+                    localStorage.setItem("uploadedImage", e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+
+</body>
+</html>
